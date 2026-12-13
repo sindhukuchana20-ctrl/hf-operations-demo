@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>H&F Smart Operations</title>
+
+<style>
+:root {
+  --ivory: #FAF7EE;
+  --gold: #B69A59;
+  --black: #191919;
+  --light: #F0E9D9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--black);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--black);
+  color: var(--gold);
+  padding: 25px 15px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 0;
+}
+
+header p {
+  color: var(--ivory);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 16px;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.date {
+  color: #777;
+  font-size: 13px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: #FFFDF7;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card h3 {
+  font-size: 12px;
+  font-weight: normal;
+  margin: 0 0 12px;
+}
+
+.card strong {
+  font-size: 28px;
+}
+
+.panel {
+  background: #FFFDF7;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  font-size: 16px;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--gold);
+  font-size: 15px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.module {
+  background: var(--light);
+  padding: 16px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border-left: 3px solid var(--gold);
+}
+
+.module small {
+  display: block;
+  color: #666;
+  margin-top: 5px;
+}
+
+footer {
+  text-align: center;
+  color: #806B3C;
+  padding: 25px;
+  font-size: 11px;
+}
+
+@media (min-width: 750px) {
+  .dashboard {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HUMMUS & FRIENDS</h1>
+  <p>SMART OPERATIONS</p>
+</header>
+
+<main>
+
+<h2>Operations Overview</h2>
+<p class="date" id="today"></p>
+
+<section class="dashboard">
+
+  <div class="card">
+    <h3>Today's Reservations</h3>
+    <strong id="reservations">0</strong>
+  </div>
+
+  <div class="card">
+    <h3>Expected Guests</h3>
+    <strong id="guests">0</strong>
+  </div>
+
+  <div class="card">
+    <h3>Restaurant Stock</h3>
+    <strong id="stock">0</strong> boxes
+  </div>
+
+  <div class="card">
+    <h3>Production Required</h3>
+    <strong id="production">0</strong> boxes
+  </div>
+
+  <div class="card">
+    <h3>Pending Transfers</h3>
+    <strong id="transfers">0</strong>
+  </div>
+
+  <div class="card">
+    <h3>Staff on Duty</h3>
+    <strong id="staff">0</strong>
+  </div>
+
+</section>
+
+<section class="panel">
+
+<h2>Daily Operations Entry</h2>
+
+<label>Number of reservations</label>
+<input id="inReservations" type="number"
+min="0" step="1" value="0">
+
+<label>Booked guests</label>
+<input id="inGuests" type="number"
+min="0" step="1" value="0">
+
+<label>Expected walk-in guests</label>
+<input id="inWalkins" type="number"
+min="0" step="1" value="0">
+
+<label>Restaurant stock (boxes)</label>
+<input id="inStock" type="number"
+min="0" step="0.25" value="0">
+
+<label>Production required (boxes)</label>
+<input id="inProduction" type="number"
+min="0" step="0.25" value="0">
+
+<label>Pending transfers</label>
+<input id="inTransfers" type="number"
+min="0" step="1" value="0">
+
+<label>Staff on duty</label>
+<input id="inStaff" type="number"
+min="0" step="1" value="0">
+
+<button onclick="saveDashboard()">
+Save & Update Dashboard
+</button>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<h2>Operations Management</h2>
+
+<div class="module">
+  Reservations & Forecasting
+  <small>Bookings and expected guests</small>
+</div>
+
+<div class="module">
+  Restaurant Inventory
+  <small>Remaining food in boxes</small>
+</div>
+
+<div class="module">
+  Kitchen Production
+  <small>Daily food preparation</small>
+</div>
+
+<div class="module">
+  Food Transfers
+  <small>Kitchen to restaurant</small>
+</div>
+
+<div class="module">
+  Ingredients & Ordering
+  <small>Vegetables and purchasing</small>
+</div>
+
+<div class="module">
+  Employee Shift Planning
+  <small>Availability and working hours</small>
+</div>
+
+<div class="module">
+  Reports & Analytics
+  <small>Operational performance</small>
+</div>
+
+<div class="module">
+  Administrator Settings
+  <small>Future user access and permissions</small>
+</div>
+
+</main>
+
+<footer>
+H&F SMART OPERATIONS | BERLIN
+<br><br>
+DEMONSTRATION VERSION
+</footer>
+
+<script>
+
+document.getElementById("today").textContent =
+new Date().toLocaleDateString("en-GB", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Berlin"
+});
+
+const fields = [
+  "inReservations",
+  "inGuests",
+  "inWalkins",
+  "inStock",
+  "inProduction",
+  "inTransfers",
+  "inStaff"
+];
+
+function updateDashboard(data) {
+
+  document.getElementById("reservations")
+  .textContent = data.inReservations;
+
+  document.getElementById("guests")
+  .textContent = data.inGuests + data.inWalkins;
+
+  document.getElementById("stock")
+  .textContent = data.inStock;
+
+  document.getElementById("production")
+  .textContent = data.inProduction;
+
+  document.getElementById("transfers")
+  .textContent = data.inTransfers;
+
+  document.getElementById("staff")
+  .textContent = data.inStaff;
+}
+
+function saveDashboard() {
+
+  let data = {};
+
+  for (const id of fields) {
+    const input = document.getElementById(id);
+
+    if (!input.checkValidity()) {
+      input.reportValidity();
+      return;
+    }
+
+    data[id] = Number(input.value) || 0;
+  }
+
+  updateDashboard(data);
+
+  try {
+    localStorage.setItem(
+      "hfDashboard",
+      JSON.stringify(data)
+    );
+
+    document.getElementById("status")
+    .textContent = "Dashboard saved successfully.";
+  } catch (error) {
+    document.getElementById("status")
+    .textContent = "Updated, but local saving failed.";
+  }
+}
+
+function loadDashboard() {
+  try {
+    const saved = localStorage.getItem("hfDashboard");
+
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    fields.forEach(id => {
+      document.getElementById(id).value =
+      Number(data[id]) || 0;
+    });
+
+    const clean = {};
+    fields.forEach(id => {
+      clean[id] =
+      Number(document.getElementById(id).value) || 0;
+    });
+
+    updateDashboard(clean);
+  } catch (error) {
+    document.getElementById("status")
+    .textContent = "Saved data could not be loaded.";
+  }
+}
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

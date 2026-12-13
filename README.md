@@ -1,0 +1,4 @@
+# H&F Smart Operations — local prototype
+Open index.html in a browser. Use demo data only. Data persists in this browser, not across devices. Export backups. No authentication or database is implemented. Do not enter real employee or business data in a public demo.
+For a demo URL: create a separate public GitHub repository, upload these five files to its root, then Settings > Pages > Deploy from a branch > main / root > Save. Open the URL shown by Pages when deployed. On iPhone Safari use Share > Add to Home Screen. Free private repositories may not support Pages. Never upload exported data or credentials.
+Production rollout requires Supabase authentication, database tables and tested row-level access policies, concurrent stock transactions, audit logs, and scheduling compliance checks. Forecast rates and box sizes are illustrative. Shift draft uses fixed net hours and day availability only; it is not a legally validated roster.

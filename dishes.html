@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>H&F | Dish Master</title>
+
+<style>
+:root {
+  --ivory: #FAF7EE;
+  --gold: #B69A59;
+  --black: #191919;
+  --light: #F0E9D9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--black);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--black);
+  color: var(--gold);
+  padding: 28px 15px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  margin: 0;
+}
+
+header p {
+  color: var(--ivory);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2, h3 {
+  font-family: Georgia, serif;
+}
+
+a {
+  color: #806B3C;
+  text-decoration: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.panel, .stat, .dish {
+  background: #FFFDF7;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 30px;
+  margin-top: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  color: var(--black);
+}
+
+button {
+  background: var(--black);
+  color: var(--gold);
+  padding: 14px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.full {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.secondary {
+  background: var(--light);
+  color: var(--black);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.dish h3 {
+  margin: 0 0 8px;
+}
+
+.dish p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+small {
+  color: #806B3C;
+}
+
+#status {
+  font-size: 14px;
+  color: #806B3C;
+}
+
+#dishList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #806B3C;
+  font-size: 11px;
+}
+
+@media (min-width: 700px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #dishList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HUMMUS & FRIENDS</h1>
+  <p>DISH MASTER & BOX MANAGEMENT</p>
+</header>
+
+<main>
+
+<a href="dashboard.html">
+  &larr; Back to Dashboard
+</a>
+
+<div class="stats">
+
+  <div class="stat">
+    Registered Dishes
+    <strong id="dishCount">0</strong>
+  </div>
+
+  <div class="stat">
+    Food Categories
+    <strong id="categoryCount">0</strong>
+  </div>
+
+</div>
+
+<section class="panel">
+
+<h2 id="formTitle">Add New Dish</h2>
+
+<form id="dishForm">
+
+<div class="form-grid">
+
+<div>
+<label for="dishId">Dish ID</label>
+<input id="dishId"
+placeholder="HF001" required>
+</div>
+
+<div>
+<label for="dishName">Dish Name</label>
+<input id="dishName"
+placeholder="Classic Hummus" required>
+</div>
+
+<div>
+<label for="category">Food Category</label>
+<select id="category">
+  <option>Starters</option>
+  <option>Signature Hummus</option>
+  <option>Main Dishes</option>
+  <option>Side Dishes</option>
+  <option>Salads</option>
+  <option>Sauces</option>
+  <option>Breakfast</option>
+  <option>Sandwiches</option>
+  <option>Desserts</option>
+  <option>Drinks</option>
+  <option>Other</option>
+</select>
+</div>
+
+<div>
+<label for="boxType">Standard Box Type</label>
+<input id="boxType"
+placeholder="Hummus Box A" required>
+</div>
+
+<div>
+<label for="portions">Portions Per Full Box</label>
+<input id="portions" type="number"
+min="1" step="1" required>
+</div>
+
+<div>
+<label for="demand">
+Expected Portions Per 100 Guests
+</label>
+<input id="demand" type="number"
+min="0" step="0.1" required>
+</div>
+
+<div>
+<label for="minimum">
+Minimum Restaurant Stock (Boxes)
+</label>
+<input id="minimum" type="number"
+min="0" step="0.25" required>
+</div>
+
+</div>
+
+<button class="full" type="submit">
+Save Dish
+</button>
+
+<button class="full secondary"
+type="button" onclick="resetForm()">
+Clear Form
+</button>
+
+</form>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<h2>Registered Dishes</h2>
+
+<input id="search"
+placeholder="Search dish, ID or category..."
+oninput="renderDishes()">
+
+<div id="dishList"></div>
+
+</main>
+
+<footer>
+H&F SMART OPERATIONS | BERLIN
+<br><br>
+DEMONSTRATION VERSION
+</footer>
+
+<script>
+
+let dishes = [];
+let editingId = null;
+
+const storageKey = "hfDishes";
+
+function el(id) {
+  return document.getElementById(id);
+}
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(storageKey) || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    dishes = saved;
+  }
+} catch (error) {
+  el("status").textContent =
+    "Saved dishes could not be loaded.";
+}
+
+function persist(next) {
+  try {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(next)
+    );
+
+    dishes = next;
+    renderDishes();
+    return true;
+
+  } catch (error) {
+    el("status").textContent =
+      "Saving failed. Please try again.";
+    return false;
+  }
+}
+
+el("dishForm").addEventListener(
+  "submit", function(event) {
+
+  event.preventDefault();
+
+  const dish = {
+    id: el("dishId").value.trim().toUpperCase(),
+    name: el("dishName").value.trim(),
+    category: el("category").value,
+    boxType: el("boxType").value.trim(),
+    portions: Number(el("portions").value),
+    demand: Number(el("demand").value),
+    minimum: Number(el("minimum").value)
+  };
+
+  if (!dish.id || !dish.name || !dish.boxType) {
+    el("status").textContent =
+      "Please complete all fields.";
+    return;
+  }
+
+  const duplicate = dishes.some(
+    d => d.id === dish.id && d.id !== editingId
+  );
+
+  if (duplicate) {
+    el("status").textContent =
+      "This dish ID already exists.";
+    return;
+  }
+
+  let next;
+
+  if (editingId !== null) {
+    next = dishes.map(
+      d => d.id === editingId ? dish : d
+    );
+  } else {
+    next = [...dishes, dish];
+  }
+
+  if (persist(next)) {
+    resetForm();
+    el("status").textContent =
+      "Dish saved successfully.";
+  }
+});
+
+function resetForm() {
+
+  editingId = null;
+
+  el("dishForm").reset();
+
+  el("formTitle").textContent =
+    "Add New Dish";
+
+  el("dishId").readOnly = false;
+  el("status").textContent = "";
+}
+
+function editDish(id) {
+
+  const dish = dishes.find(d => d.id === id);
+
+  if (!dish) return;
+
+  editingId = id;
+
+  el("dishId").value = dish.id;
+  el("dishId").readOnly = true;
+  el("dishName").value = dish.name;
+  el("category").value = dish.category;
+  el("boxType").value = dish.boxType;
+  el("portions").value = dish.portions;
+  el("demand").value = dish.demand;
+  el("minimum").value = dish.minimum;
+
+  el("formTitle").textContent = "Edit Dish";
+
+  el("dishForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function deleteDish(id) {
+
+  if (!confirm("Delete this dish?")) return;
+
+  if (persist(dishes.filter(d => d.id !== id))) {
+
+    if (editingId === id) resetForm();
+
+    el("status").textContent =
+      "Dish deleted successfully.";
+  }
+}
+
+function addText(parent, tag, value) {
+
+  const node = document.createElement(tag);
+
+  node.textContent = value;
+
+  parent.appendChild(node);
+
+  return node;
+}
+
+function renderDishes() {
+
+  el("dishCount").textContent = dishes.length;
+
+  el("categoryCount").textContent =
+    new Set(dishes.map(d => d.category)).size;
+
+  const query = el("search").value.toLowerCase();
+
+  const filtered = dishes.filter(d =>
+    [d.name, d.id, d.category].some(
+      value => value.toLowerCase().includes(query)
+    )
+  );
+
+  const list = el("dishList");
+
+  list.replaceChildren();
+
+  if (!filtered.length) {
+    addText(list, "p", "No dishes found.");
+    return;
+  }
+
+  filtered.forEach(d => {
+
+    const card = document.createElement("div");
+
+    card.className = "dish";
+
+    addText(card, "h3", d.name);
+
+    addText(card, "small",
+      d.id + " | " + d.category);
+
+    addText(card, "p",
+      "Box type: " + d.boxType);
+
+    addText(card, "p",
+      "Full box: " + d.portions + " portions");
+
+    addText(card, "p",
+      "Half box: " + d.portions / 2 + " portions");
+
+    addText(card, "p",
+      "Quarter box: " + d.portions / 4 + " portions");
+
+    addText(card, "p",
+      "Demand per 100 guests: " + d.demand);
+
+    addText(card, "p",
+      "Minimum stock: " + d.minimum + " boxes");
+
+    const actions = document.createElement("div");
+
+    actions.className = "actions";
+
+    const edit = addText(
+      actions, "button", "Edit"
+    );
+
+    edit.onclick = () => editDish(d.id);
+
+    const remove = addText(
+      actions, "button", "Delete"
+    );
+
+    remove.className = "secondary";
+
+    remove.onclick = () => deleteDish(d.id);
+
+    card.appendChild(actions);
+
+    list.appendChild(card);
+  });
+}
+
+renderDishes();
+
+</script>
+
+</body>
+</html>

@@ -400,5 +400,121 @@ loadDashboard();
 
 </script>
 
+<script>
+
+function syncDishStock() {
+
+  let dishes = [];
+
+  try {
+    dishes = JSON.parse(
+      localStorage.getItem("hfDishes") || "[]"
+    );
+  } catch (error) {
+    return;
+  }
+
+  if (!Array.isArray(dishes)) return;
+
+  const n = value => Math.max(
+    0, Number(value) || 0
+  );
+
+  const restaurant = dishes.reduce(
+    (sum, d) => sum + n(d.restaurant), 0
+  );
+
+  const kitchen = dishes.reduce(
+    (sum, d) => sum + n(d.kitchen), 0
+  );
+
+  const transit = dishes.reduce(
+    (sum, d) => sum + n(d.transit), 0
+  );
+
+  const production = dishes.reduce(
+    (sum, d) => sum + Math.ceil(
+      Math.max(
+        0,
+        n(d.required) + n(d.minimum)
+        - n(d.restaurant)
+        - n(d.kitchen)
+        - n(d.transit)
+      ) * 4
+    ) / 4, 0
+  );
+
+  const fields = {
+    inStock: restaurant,
+    inProduction: production,
+    inTransfers: transit
+  };
+
+  Object.entries(fields).forEach(
+    ([id, value]) => {
+
+      const input = document.getElementById(id);
+
+      if (input) {
+        input.value = value;
+        input.readOnly = true;
+        input.style.background = "#F0E9D9";
+      }
+    }
+  );
+
+  const cards = {
+    "Restaurant Stock": restaurant,
+    "Production Required": production,
+    "Pending Transfers": transit,
+    "Kitchen Stock": kitchen
+  };
+
+  document.querySelectorAll(
+    ".stat, .card, .kpi, .metric"
+  ).forEach(card => {
+
+    const text = card.textContent.trim();
+
+    Object.entries(cards).forEach(
+      ([label, value]) => {
+
+        if (text.startsWith(label)) {
+
+          const target = card.querySelector(
+            "strong, .value, .number, h2, h3"
+          );
+
+          if (target) {
+            target.textContent = value;
+          }
+        }
+      }
+    );
+  });
+}
+
+window.addEventListener(
+  "load", syncDishStock
+);
+
+window.addEventListener(
+  "pageshow", syncDishStock
+);
+
+window.addEventListener(
+  "focus", syncDishStock
+);
+
+window.addEventListener(
+  "storage", syncDishStock
+);
+
+setInterval(syncDishStock, 1000);
+
+syncDishStock();
+
+</script>
+  
 </body>
 </html>

@@ -1,0 +1,1160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>H&F | Reservations & Forecast</title>
+
+<style>
+:root {
+  --blue: #2946A3;
+  --ivory: #FAF7EE;
+  --gold: #B69A59;
+  --light: #F0E9D9;
+  --white: #FFFDF7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--blue);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--blue);
+  color: #D5B574;
+  padding: 28px 15px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  margin: 0;
+}
+
+header p {
+  color: var(--ivory);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px;
+}
+
+h2, h3 {
+  font-family: Georgia, serif;
+}
+
+a {
+  color: #806B3C;
+  text-decoration: none;
+}
+
+.panel, .stat, .dish {
+  background: var(--white);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat {
+  margin: 0;
+  font-size: 13px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  color: var(--blue);
+}
+
+button {
+  background: var(--blue);
+  color: #D5B574;
+  padding: 14px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.full {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.secondary {
+  background: var(--light);
+  color: var(--blue);
+}
+
+.note {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.summary {
+  background: var(--blue);
+  color: var(--ivory);
+  border-radius: 9px;
+  padding: 16px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.summary strong {
+  display: block;
+  color: #D5B574;
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.dish h3 {
+  margin-top: 0;
+}
+
+.dish p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.history-item {
+  border-bottom: 1px solid #D8C9A6;
+  padding: 14px 0;
+}
+
+.history-item:last-child {
+  border-bottom: 0;
+}
+
+#status {
+  color: #806B3C;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 11px;
+  color: #806B3C;
+}
+
+@media (min-width: 700px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HUMMUS & FRIENDS</h1>
+  <p>RESERVATIONS & PRODUCTION FORECAST</p>
+</header>
+
+<main>
+
+<a href="dashboard.html">
+  &larr; Back to Dashboard
+</a>
+
+<div class="stats">
+
+  <div class="stat">
+    Reservations
+    <strong id="totalReservations">0</strong>
+  </div>
+
+  <div class="stat">
+    Expected Guests
+    <strong id="totalGuests">0</strong>
+  </div>
+
+  <div class="stat">
+    Required Boxes
+    <strong id="totalRequired">0</strong>
+  </div>
+
+  <div class="stat">
+    Production Required
+    <strong id="totalProduction">0</strong>
+  </div>
+
+</div>
+
+<section class="panel">
+
+<h2>Daily Reservation Planning</h2>
+
+<form id="reservationForm">
+
+<div class="form-grid">
+
+<div>
+<label for="date">Service Date</label>
+<input id="date" type="date" required>
+</div>
+
+<div>
+<label for="reservations">Number of Reservations</label>
+<input id="reservations" type="number"
+min="0" step="1" value="0" required>
+</div>
+
+<div>
+<label for="booked">Booked Guests</label>
+<input id="booked" type="number"
+min="0" step="1" value="0" required>
+</div>
+
+<div>
+<label for="walkins">Expected Walk-in Guests</label>
+<input id="walkins" type="number"
+min="0" step="1" value="0" required>
+</div>
+
+<div>
+<label for="served">Guests Already Served</label>
+<input id="served" type="number"
+min="0" step="1" value="0" required>
+</div>
+
+</div>
+
+<div class="summary">
+  Expected Remaining Guests
+  <strong id="remainingGuests">0</strong>
+</div>
+
+<button class="full" type="submit">
+Calculate Food Forecast
+</button>
+
+</form>
+
+<p class="note">
+Enter reservation figures from your booking system.
+During service, update guests already served.
+</p>
+
+</section>
+
+<section class="panel">
+
+<h2>Dish Forecast & Box Requirements</h2>
+
+<p class="note">
+Enter estimated boxes consumed per 100 guests.
+Historical consumption will be used automatically
+when available. You can manually override any
+suggested requirement.
+</p>
+
+<div id="forecastList"></div>
+
+<button class="full" id="approveButton"
+onclick="approveForecast()">
+Approve & Update Production
+</button>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>End-of-Day Consumption</h2>
+
+<label for="actualGuests">Actual Guests Served</label>
+<input id="actualGuests" type="number"
+min="1" step="1" placeholder="Actual guest count">
+
+<p class="note">
+Record the actual number of boxes consumed
+for each dish during the selected service date.
+Do not enter prepared quantities or leftover stock.
+</p>
+
+<div id="consumptionList"></div>
+
+<button class="full" onclick="saveConsumption()">
+Save Daily Consumption
+</button>
+
+</section>
+
+<section class="panel">
+
+<h2>Daily History</h2>
+
+<div id="historyList"></div>
+
+</section>
+
+</main>
+
+<footer>
+H&F SMART OPERATIONS | BERLIN
+<br><br>
+LOCAL DEMONSTRATION VERSION
+</footer>
+
+<script>
+
+const dishKey = "hfDishes";
+const dashboardKey = "hfDashboard";
+const historyKey = "hfReservationHistory";
+const rateKey = "hfBoxRates";
+
+let dishes = [];
+let history = {};
+let rates = {};
+let overrides = {};
+let consumed = {};
+
+function el(id) {
+  return document.getElementById(id);
+}
+
+function n(value) {
+  const x = Number(value);
+  return Number.isFinite(x)
+    ? Math.max(0, x) : 0;
+}
+
+function up(value) {
+  return Math.ceil(n(value) * 4) / 4;
+}
+
+function fmt(value) {
+  return Number(n(value).toFixed(2)).toString();
+}
+
+function today() {
+
+  const parts = new Intl.DateTimeFormat(
+    "en-GB", {
+      timeZone: "Europe/Berlin",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }
+  ).formatToParts(new Date());
+
+  const get = type =>
+    parts.find(p => p.type === type).value;
+
+  return get("year") + "-" +
+    get("month") + "-" + get("day");
+}
+
+function read(key, fallback) {
+  const raw = localStorage.getItem(key);
+
+  return raw === null
+    ? fallback
+    : JSON.parse(raw);
+}
+
+function write(key, value) {
+  localStorage.setItem(
+    key, JSON.stringify(value)
+  );
+}
+
+function status(message) {
+  el("status").textContent = message;
+}
+
+function refreshData() {
+
+  dishes = read(dishKey, []);
+  history = read(historyKey, {});
+  rates = read(rateKey, {});
+
+  if (!Array.isArray(dishes)) {
+    throw new Error("Invalid dish data");
+  }
+}
+
+function expectedGuests() {
+  return n(el("booked").value)
+    + n(el("walkins").value);
+}
+
+function remainingGuests() {
+  return Math.max(
+    0,
+    expectedGuests() - n(el("served").value)
+  );
+}
+
+function historicalRate(id) {
+
+  let totalBoxes = 0;
+  let totalGuests = 0;
+
+  Object.entries(history).forEach(
+    ([date, day]) => {
+
+      if (date >= el("date").value) return;
+
+      if (
+        day.actualGuests > 0 &&
+        day.consumption &&
+        Object.prototype.hasOwnProperty.call(
+          day.consumption, id
+        )
+      ) {
+        totalBoxes += n(day.consumption[id]);
+        totalGuests += n(day.actualGuests);
+      }
+    }
+  );
+
+  return totalGuests > 0
+    ? totalBoxes / totalGuests * 100
+    : null;
+}
+
+function rateFor(id) {
+
+  const learned = historicalRate(id);
+
+  if (learned !== null) {
+    return learned;
+  }
+
+  if (
+    Object.prototype.hasOwnProperty.call(
+      rates, id
+    )
+  ) {
+    return n(rates[id]);
+  }
+
+  return null;
+}
+
+function suggested(dish) {
+
+  const rate = rateFor(dish.id);
+
+  if (rate === null) return null;
+
+  return up(
+    remainingGuests() * rate / 100
+  );
+}
+
+function requirement(dish) {
+
+  if (
+    Object.prototype.hasOwnProperty.call(
+      overrides, dish.id
+    )
+  ) {
+    return n(overrides[dish.id]);
+  }
+
+  return suggested(dish);
+}
+
+function available(dish) {
+  return n(dish.restaurant)
+    + n(dish.kitchen)
+    + n(dish.transit);
+}
+
+function production(dish) {
+
+  const required = requirement(dish);
+
+  if (required === null) return null;
+
+  return up(Math.max(
+    0,
+    required + n(dish.minimum)
+      - available(dish)
+  ));
+}
+
+function addText(parent, tag, value) {
+
+  const node = document.createElement(tag);
+
+  node.textContent = value;
+
+  parent.appendChild(node);
+
+  return node;
+}
+
+function addInput(parent, label, value, step) {
+
+  const title = addText(
+    parent, "label", label
+  );
+
+  const input = document.createElement("input");
+
+  input.type = "number";
+  input.min = "0";
+  input.step = step || "0.25";
+  input.value = value;
+
+  input.setAttribute("aria-label", label);
+
+  parent.appendChild(input);
+
+  return input;
+}
+
+function addButton(parent, text, action) {
+
+  const button = addText(
+    parent, "button", text
+  );
+
+  button.type = "button";
+  button.className = "full secondary";
+  button.onclick = action;
+
+  return button;
+}
+
+function renderTotals() {
+
+  el("totalReservations").textContent =
+    n(el("reservations").value);
+
+  el("totalGuests").textContent =
+    expectedGuests();
+
+  el("remainingGuests").textContent =
+    remainingGuests();
+
+  const incomplete = dishes.some(
+    d => requirement(d) === null
+  );
+
+  el("totalRequired").textContent =
+    incomplete ? "Pending" : fmt(
+      dishes.reduce(
+        (sum, d) => sum + requirement(d), 0
+      )
+    );
+
+  const isToday = el("date").value === today();
+
+  el("totalProduction").textContent =
+    !isToday ? "On service day"
+    : incomplete ? "Pending"
+    : fmt(dishes.reduce(
+        (sum, d) => sum + production(d), 0
+      ));
+
+  el("approveButton").textContent =
+    isToday
+      ? "Approve & Update Production"
+      : "Save Forecast for Selected Date";
+}
+
+function renderForecast() {
+
+  const list = el("forecastList");
+
+  list.replaceChildren();
+
+  if (!dishes.length) {
+    addText(
+      list, "p",
+      "No dishes registered. Add dishes first."
+    );
+
+    const link = addText(
+      list, "a", "Open Dish Master"
+    );
+
+    link.href = "dishes.html";
+  }
+
+  dishes.forEach(dish => {
+
+    const card = document.createElement("div");
+
+    card.className = "dish";
+
+    addText(card, "h3", dish.name);
+
+    addText(card, "p",
+      dish.id + " | " + dish.category);
+
+    const learned = historicalRate(dish.id);
+
+    const rate = rateFor(dish.id);
+
+    const rateInput = addInput(
+      card,
+      "Estimated Boxes per 100 Guests",
+      rates[dish.id] ?? "",
+      "0.01"
+    );
+
+    rateInput.placeholder = "Enter estimate";
+
+    addButton(
+      card,
+      "Save Consumption Estimate",
+      () => {
+
+        if (
+          rateInput.value === "" ||
+          !rateInput.checkValidity()
+        ) {
+          alert("Enter a valid estimate.");
+          return;
+        }
+
+        rates[dish.id] = n(rateInput.value);
+
+        write(rateKey, rates);
+
+        renderForecast();
+      }
+    );
+
+    addText(card, "p",
+      learned !== null
+        ? "Historical rate: " +
+          fmt(learned) + " boxes per 100 guests"
+        : rate === null
+          ? "Consumption estimate not set"
+          : "Using manual consumption estimate"
+    );
+
+    addText(card, "p",
+      "Suggested demand: " +
+      (suggested(dish) === null
+        ? "Not calculated"
+        : fmt(suggested(dish)) + " boxes")
+    );
+
+    const manual = addInput(
+      card,
+      "Approved Required Boxes",
+      requirement(dish) ?? "",
+      "0.25"
+    );
+
+    manual.onchange = () => {
+
+      if (
+        manual.value === "" ||
+        !manual.checkValidity()
+      ) {
+        alert("Enter a valid box quantity.");
+        renderForecast();
+        return;
+      }
+
+      overrides[dish.id] = n(manual.value);
+
+      renderForecast();
+    };
+
+    addButton(
+      card,
+      "Use Automatic Forecast",
+      () => {
+        delete overrides[dish.id];
+        renderForecast();
+      }
+    );
+
+    addText(card, "p",
+      "Minimum reserve: " +
+      fmt(dish.minimum) + " boxes");
+
+    if (el("date").value === today()) {
+
+      addText(card, "p",
+        "Restaurant stock: " +
+        fmt(dish.restaurant) + " boxes");
+
+      addText(card, "p",
+        "Kitchen stock: " +
+        fmt(dish.kitchen) + " boxes");
+
+      addText(card, "p",
+        "In transit: " +
+        fmt(dish.transit) + " boxes");
+
+      const result =
+        document.createElement("div");
+
+      result.className = "summary";
+
+      addText(
+        result, "span", "New Production Required"
+      );
+
+      addText(result, "strong",
+        production(dish) === null
+          ? "Pending"
+          : fmt(production(dish)) + " boxes");
+
+      card.appendChild(result);
+
+    } else {
+
+      addText(card, "p",
+        "Live stock will be deducted on the service date."
+      );
+    }
+
+    list.appendChild(card);
+  });
+
+  renderTotals();
+}
+
+function renderConsumption() {
+
+  const list = el("consumptionList");
+
+  list.replaceChildren();
+
+  dishes.forEach(dish => {
+
+    const box = document.createElement("div");
+
+    box.style.marginTop = "15px";
+
+    const input = addInput(
+      box,
+      dish.name + " — Boxes Consumed",
+      consumed[dish.id] ?? "",
+      "0.25"
+    );
+
+    input.placeholder = "Enter actual boxes";
+
+    input.oninput = () => {
+
+      if (input.value === "") {
+        delete consumed[dish.id];
+      } else if (input.checkValidity()) {
+        consumed[dish.id] = n(input.value);
+      } else {
+        delete consumed[dish.id];
+      }
+    };
+
+    list.appendChild(box);
+  });
+}
+
+function savePlan() {
+
+  const date = el("date").value;
+
+  const previous = history[date] || {};
+
+  const forecast = {};
+
+  dishes.forEach(dish => {
+    forecast[dish.id] = requirement(dish);
+  });
+
+  history[date] = {
+    ...previous,
+    date: date,
+    reservations: n(el("reservations").value),
+    booked: n(el("booked").value),
+    walkins: n(el("walkins").value),
+    served: n(el("served").value),
+    expectedGuests: expectedGuests(),
+    overrides: {...overrides},
+    forecast: forecast,
+    updated: new Date().toISOString()
+  };
+
+  write(historyKey, history);
+}
+
+function approveForecast() {
+
+  if (!el("reservationForm").reportValidity()) {
+    return;
+  }
+
+  if (!dishes.length) {
+    alert("Register dishes first.");
+    return;
+  }
+
+  if (dishes.some(
+    d => requirement(d) === null
+  )) {
+    alert(
+      "Enter a consumption estimate or manual requirement for every dish."
+    );
+    return;
+  }
+
+  const date = el("date").value;
+
+  if (date !== today()) {
+
+    try {
+      savePlan();
+      renderHistory();
+      status(
+        "Forecast saved for " + date +
+        ". Today's live stock was not changed."
+      );
+    } catch (error) {
+      status("Could not save forecast.");
+    }
+
+    return;
+  }
+
+  if (!confirm(
+    "Update today's Dish Master requirements?"
+  )) return;
+
+  try {
+
+    const latestDishes = read(dishKey, []);
+
+    const requirements = {};
+
+    dishes.forEach(dish => {
+      requirements[dish.id] = requirement(dish);
+    });
+
+    const next = latestDishes.map(dish => {
+
+      if (
+        !Object.prototype.hasOwnProperty.call(
+          requirements, dish.id
+        )
+      ) return dish;
+
+      return {
+        ...dish,
+        required: requirements[dish.id],
+        updated: new Date().toISOString()
+      };
+    });
+
+    const dashboard = read(dashboardKey, {});
+
+    const totalStock = next.reduce(
+      (sum, d) => sum + n(d.restaurant), 0
+    );
+
+    const totalTransit = next.reduce(
+      (sum, d) => sum + n(d.transit), 0
+    );
+
+    const totalProduction = next.reduce(
+      (sum, d) => sum + up(Math.max(
+        0,
+        n(d.required) + n(d.minimum)
+        - n(d.restaurant)
+        - n(d.kitchen)
+        - n(d.transit)
+      )), 0
+    );
+
+    write(dishKey, next);
+
+    write(dashboardKey, {
+      ...dashboard,
+      inReservations: n(el("reservations").value),
+      inGuests: n(el("booked").value),
+      inWalkins: n(el("walkins").value),
+      inStock: totalStock,
+      inProduction: totalProduction,
+      inTransfers: totalTransit
+    });
+
+    savePlan();
+
+    dishes = next;
+
+    renderForecast();
+    renderHistory();
+
+    status(
+      "Forecast approved. Dish Master and dashboard updated."
+    );
+
+  } catch (error) {
+    status(
+      "An update failed. Check both pages before retrying."
+    );
+  }
+}
+
+function saveConsumption() {
+
+  if (!el("reservationForm").reportValidity()) {
+    return;
+  }
+
+  const date = el("date").value;
+
+  if (date > today()) {
+    alert("Future consumption cannot be recorded.");
+    return;
+  }
+
+  const actual = el("actualGuests");
+
+  if (
+    actual.value === "" ||
+    !actual.checkValidity() ||
+    n(actual.value) < 1
+  ) {
+    alert("Enter the actual guest count.");
+    return;
+  }
+
+  if (!Object.keys(consumed).length) {
+    alert("Enter actual box consumption.");
+    return;
+  }
+
+  try {
+
+    savePlan();
+
+    history[date].actualGuests = n(actual.value);
+
+    history[date].consumption = {
+      ...consumed
+    };
+
+    write(historyKey, history);
+
+    renderHistory();
+    renderForecast();
+
+    status("Daily consumption saved.");
+
+    alert("Daily consumption saved.");
+
+  } catch (error) {
+    status("Could not save consumption.");
+  }
+}
+
+function renderHistory() {
+
+  const list = el("historyList");
+
+  list.replaceChildren();
+
+  const dates = Object.keys(history)
+    .sort().reverse();
+
+  if (!dates.length) {
+    addText(list, "p", "No daily history yet.");
+    return;
+  }
+
+  dates.forEach(date => {
+
+    const day = history[date];
+
+    const row = document.createElement("div");
+
+    row.className = "history-item";
+
+    addText(row, "h3", date);
+
+    addText(row, "p",
+      "Reservations: " + n(day.reservations));
+
+    addText(row, "p",
+      "Expected guests: " +
+      n(day.expectedGuests));
+
+    addText(row, "p",
+      "Actual guests: " +
+      (day.actualGuests ?? "Not recorded"));
+
+    if (day.consumption) {
+
+      addText(row, "p",
+        "Total boxes consumed: " +
+        fmt(Object.values(day.consumption)
+          .reduce((sum, v) => sum + n(v), 0))
+      );
+    }
+
+    addButton(row, "Open Daily Record", () => {
+
+      el("date").value = date;
+
+      loadDate();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    list.appendChild(row);
+  });
+}
+
+function loadDate() {
+
+  const date = el("date").value;
+
+  const day = history[date] || {};
+
+  el("reservations").value =
+    n(day.reservations);
+
+  el("booked").value = n(day.booked);
+
+  el("walkins").value = n(day.walkins);
+
+  el("served").value = n(day.served);
+
+  el("actualGuests").value =
+    day.actualGuests ?? "";
+
+  overrides = {...(day.overrides || {})};
+
+  consumed = {...(day.consumption || {})};
+
+  renderForecast();
+  renderConsumption();
+}
+
+el("reservationForm").addEventListener(
+  "submit", event => {
+
+    event.preventDefault();
+
+    renderForecast();
+
+    status("Forecast calculated. Review before approving.");
+  }
+);
+
+el("date").addEventListener(
+  "change", loadDate
+);
+
+["reservations", "booked", "walkins", "served"]
+  .forEach(id => {
+
+    el(id).addEventListener(
+      "change", renderForecast
+    );
+  });
+
+try {
+
+  refreshData();
+
+  el("date").value = today();
+
+  loadDate();
+  renderHistory();
+
+} catch (error) {
+  status(
+    "Saved application data could not be loaded."
+  );
+}
+
+window.addEventListener("pageshow", () => {
+
+  try {
+    dishes = read(dishKey, []);
+    renderForecast();
+  } catch (error) {
+    status("Stock could not be refreshed.");
+  }
+});
+
+window.addEventListener("storage", event => {
+
+  if (event.key === dishKey) {
+
+    try {
+      dishes = read(dishKey, []);
+      renderForecast();
+    } catch (error) {
+      status("Stock could not be refreshed.");
+    }
+  }
+});
+
+</script>
+
+</body>
+</html>

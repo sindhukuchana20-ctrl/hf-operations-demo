@@ -400,11 +400,12 @@ loadDashboard();
 
 </script>
 
+
 <script>
 
 function syncDishStock() {
 
-  let dishes = [];
+  let dishes;
 
   try {
     dishes = JSON.parse(
@@ -416,16 +417,14 @@ function syncDishStock() {
 
   if (!Array.isArray(dishes)) return;
 
-  const n = value => Math.max(
-    0, Number(value) || 0
-  );
+  const n = value => {
+    const v = Number(value);
+    return Number.isFinite(v)
+      ? Math.max(0, v) : 0;
+  };
 
   const restaurant = dishes.reduce(
     (sum, d) => sum + n(d.restaurant), 0
-  );
-
-  const kitchen = dishes.reduce(
-    (sum, d) => sum + n(d.kitchen), 0
   );
 
   const transit = dishes.reduce(
@@ -463,35 +462,48 @@ function syncDishStock() {
     }
   );
 
-  const cards = {
-    "Restaurant Stock": restaurant,
-    "Production Required": production,
-    "Pending Transfers": transit,
-    "Kitchen Stock": kitchen
-  };
+  function updateCard(label, value) {
 
-  document.querySelectorAll(
-    ".stat, .card, .kpi, .metric"
-  ).forEach(card => {
-
-    const text = card.textContent.trim();
-
-    Object.entries(cards).forEach(
-      ([label, value]) => {
-
-        if (text.startsWith(label)) {
-
-          const target = card.querySelector(
-            "strong, .value, .number, h2, h3"
-          );
-
-          if (target) {
-            target.textContent = value;
-          }
-        }
-      }
+    const heading = Array.from(
+      document.querySelectorAll("body *")
+    ).find(node =>
+      node.children.length === 0 &&
+      node.textContent.trim() === label
     );
-  });
+
+    if (!heading) return;
+
+    const card = heading.parentElement;
+
+    const walker = document.createTreeWalker(
+      card,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while ((node = walker.nextNode())) {
+
+      if (heading.contains(node)) continue;
+
+      if (/^\s*\d+(\.\d+)?\s*(boxes)?\s*$/
+        .test(node.nodeValue)) {
+
+        node.nodeValue = node.nodeValue.replace(
+          /\d+(\.\d+)?/,
+          String(value)
+        );
+
+        break;
+      }
+    }
+  }
+
+  updateCard("Restaurant Stock", restaurant);
+
+  updateCard("Production Required", production);
+
+  updateCard("Pending Transfers", transit);
 }
 
 window.addEventListener(
@@ -515,6 +527,3 @@ setInterval(syncDishStock, 1000);
 syncDishStock();
 
 </script>
-  
-</body>
-</html>

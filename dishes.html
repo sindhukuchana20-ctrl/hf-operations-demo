@@ -6,7 +6,7 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>H&F | Dish Master</title>
+<title>H&F | Box Management</title>
 
 <style>
 :root {
@@ -14,6 +14,7 @@ content="width=device-width, initial-scale=1.0">
   --gold: #B69A59;
   --black: #2946A3;
   --light: #F0E9D9;
+  --white: #FFFDF7;
 }
 
 * {
@@ -44,13 +45,13 @@ header h1 {
 header p {
   color: var(--ivory);
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
 main {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: auto;
-  padding: 20px;
+  padding: 18px;
 }
 
 h2, h3 {
@@ -62,6 +63,14 @@ a {
   text-decoration: none;
 }
 
+.panel, .stat, .dish {
+  background: var(--white);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -69,21 +78,18 @@ a {
   margin: 20px 0;
 }
 
-.panel, .stat, .dish {
-  background: #FFFDF7;
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 12px;
+.stat {
+  margin: 0;
+  font-size: 13px;
 }
 
 .stat strong {
   display: block;
-  font-size: 30px;
+  font-size: 25px;
   margin-top: 10px;
 }
 
-.form-grid {
+.form-grid, .stock-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
@@ -107,12 +113,17 @@ input, select {
 
 button {
   background: var(--black);
-  color: var(--gold);
-  padding: 14px;
+  color: #D5B574;
+  padding: 13px;
   border: 0;
   border-radius: 7px;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .full {
@@ -128,7 +139,7 @@ button {
 .actions {
   display: flex;
   gap: 10px;
-  margin-top: 15px;
+  margin-top: 12px;
 }
 
 .actions button {
@@ -139,40 +150,102 @@ button {
   margin: 0 0 8px;
 }
 
-.dish p {
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 8px 0;
-}
-
 small {
   color: #806B3C;
 }
 
+.note {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.stock-box {
+  background: var(--ivory);
+  border: 1px solid #D8C9A6;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.stock-box strong {
+  display: block;
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.stock-box input {
+  margin-top: 8px;
+}
+
+.adjust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.adjust button {
+  padding: 10px 3px;
+  font-size: 12px;
+}
+
+.production {
+  background: var(--black);
+  color: var(--ivory);
+  padding: 16px;
+  border-radius: 9px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.production strong {
+  display: block;
+  color: #D5B574;
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+.low-stock {
+  color: #A33D32;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.good-stock {
+  color: #287447;
+  font-size: 13px;
+}
+
 #status {
-  font-size: 14px;
   color: #806B3C;
+  font-size: 14px;
 }
 
 #dishList {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 14px;
   margin-top: 20px;
 }
 
 footer {
-  padding: 25px;
   text-align: center;
-  color: #806B3C;
+  padding: 25px;
   font-size: 11px;
+  color: #806B3C;
 }
 
 @media (min-width: 700px) {
-  .form-grid {
+  .form-grid, .stock-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
   #dishList {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -201,8 +274,21 @@ footer {
   </div>
 
   <div class="stat">
-    Food Categories
-    <strong id="categoryCount">0</strong>
+    Production Required
+    <strong id="totalProduction">0</strong>
+    boxes
+  </div>
+
+  <div class="stat">
+    Restaurant Stock
+    <strong id="totalRestaurant">0</strong>
+    boxes
+  </div>
+
+  <div class="stat">
+    Kitchen Stock
+    <strong id="totalKitchen">0</strong>
+    boxes
   </div>
 
 </div>
@@ -251,28 +337,26 @@ placeholder="Hummus Box A" required>
 </div>
 
 <div>
-<label for="portions">Portions Per Full Box</label>
-<input id="portions" type="number"
-min="1" step="1" required>
-</div>
-
-<div>
-<label for="demand">
-Expected Portions Per 100 Guests
-</label>
-<input id="demand" type="number"
-min="0" step="0.1" required>
-</div>
-
-<div>
-<label for="minimum">
-Minimum Restaurant Stock (Boxes)
-</label>
+<label for="minimum">Minimum Stock (Boxes)</label>
 <input id="minimum" type="number"
-min="0" step="0.25" required>
+min="0" step="0.25" value="0" required>
+</div>
+
+<div>
+<label for="required">
+Required Boxes for Remaining Service
+</label>
+<input id="required" type="number"
+min="0" step="0.25" value="0" required>
 </div>
 
 </div>
+
+<p class="note">
+Enter expected remaining demand for today.
+Minimum stock is added separately as a reserve.
+Update remaining demand during service.
+</p>
 
 <button class="full" type="submit">
 Save Dish
@@ -289,7 +373,7 @@ Clear Form
 
 </section>
 
-<h2>Registered Dishes</h2>
+<h2>Registered Dishes & Stock</h2>
 
 <input id="search"
 placeholder="Search dish, ID or category..."
@@ -302,34 +386,79 @@ oninput="renderDishes()">
 <footer>
 H&F SMART OPERATIONS | BERLIN
 <br><br>
-DEMONSTRATION VERSION
+LOCAL DEMONSTRATION VERSION
 </footer>
 
 <script>
 
+const storageKey = "hfDishes";
+
 let dishes = [];
 let editingId = null;
-
-const storageKey = "hfDishes";
 
 function el(id) {
   return document.getElementById(id);
 }
 
-try {
-  const saved = JSON.parse(
-    localStorage.getItem(storageKey) || "[]"
-  );
-
-  if (Array.isArray(saved)) {
-    dishes = saved;
-  }
-} catch (error) {
-  el("status").textContent =
-    "Saved dishes could not be loaded.";
+function number(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(0, n) : 0;
 }
 
-function persist(next) {
+function quarter(value) {
+  return Math.round(number(value) * 4) / 4;
+}
+
+function format(value) {
+  return Number(value.toFixed(2)).toString();
+}
+
+function now() {
+  return new Date().toISOString();
+}
+
+function production(dish) {
+  return Math.ceil(
+    Math.max(
+      0,
+      dish.required + dish.minimum
+      - dish.restaurant
+      - dish.kitchen
+      - dish.transit
+    ) * 4
+  ) / 4;
+}
+
+function loadDishes() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(storageKey) || "[]"
+    );
+
+    if (!Array.isArray(saved)) return;
+
+    dishes = saved
+      .filter(d => d && d.id && d.name)
+      .map(d => ({
+        id: String(d.id),
+        name: String(d.name),
+        category: String(d.category || "Other"),
+        boxType: String(d.boxType || ""),
+        minimum: quarter(d.minimum),
+        required: quarter(d.required),
+        restaurant: quarter(d.restaurant),
+        kitchen: quarter(d.kitchen),
+        transit: quarter(d.transit),
+        updated: d.updated || null
+      }));
+
+  } catch (error) {
+    el("status").textContent =
+      "Existing data could not be loaded.";
+  }
+}
+
+function persist(next, message) {
   try {
     localStorage.setItem(
       storageKey,
@@ -338,11 +467,16 @@ function persist(next) {
 
     dishes = next;
     renderDishes();
+
+    el("status").textContent =
+      message || "Saved successfully.";
+
     return true;
 
   } catch (error) {
     el("status").textContent =
       "Saving failed. Please try again.";
+    alert("Stock could not be saved.");
     return false;
   }
 }
@@ -352,24 +486,20 @@ el("dishForm").addEventListener(
 
   event.preventDefault();
 
-  const dish = {
-    id: el("dishId").value.trim().toUpperCase(),
-    name: el("dishName").value.trim(),
-    category: el("category").value,
-    boxType: el("boxType").value.trim(),
-    portions: Number(el("portions").value),
-    demand: Number(el("demand").value),
-    minimum: Number(el("minimum").value)
-  };
+  const id =
+    el("dishId").value.trim().toUpperCase();
 
-  if (!dish.id || !dish.name || !dish.boxType) {
+  const name = el("dishName").value.trim();
+  const boxType = el("boxType").value.trim();
+
+  if (!id || !name || !boxType) {
     el("status").textContent =
       "Please complete all fields.";
     return;
   }
 
   const duplicate = dishes.some(
-    d => d.id === dish.id && d.id !== editingId
+    d => d.id === id && d.id !== editingId
   );
 
   if (duplicate) {
@@ -378,34 +508,37 @@ el("dishForm").addEventListener(
     return;
   }
 
-  let next;
+  const previous = dishes.find(
+    d => d.id === editingId
+  );
 
-  if (editingId !== null) {
-    next = dishes.map(
-      d => d.id === editingId ? dish : d
-    );
-  } else {
-    next = [...dishes, dish];
-  }
+  const dish = {
+    id: id,
+    name: name,
+    category: el("category").value,
+    boxType: boxType,
+    minimum: quarter(el("minimum").value),
+    required: quarter(el("required").value),
+    restaurant: previous ? previous.restaurant : 0,
+    kitchen: previous ? previous.kitchen : 0,
+    transit: previous ? previous.transit : 0,
+    updated: now()
+  };
 
-  if (persist(next)) {
+  const next = editingId !== null
+    ? dishes.map(d => d.id === editingId ? dish : d)
+    : [...dishes, dish];
+
+  if (persist(next, "Dish saved successfully.")) {
     resetForm();
-    el("status").textContent =
-      "Dish saved successfully.";
   }
 });
 
 function resetForm() {
-
   editingId = null;
-
   el("dishForm").reset();
-
-  el("formTitle").textContent =
-    "Add New Dish";
-
   el("dishId").readOnly = false;
-  el("status").textContent = "";
+  el("formTitle").textContent = "Add New Dish";
 }
 
 function editDish(id) {
@@ -421,9 +554,8 @@ function editDish(id) {
   el("dishName").value = dish.name;
   el("category").value = dish.category;
   el("boxType").value = dish.boxType;
-  el("portions").value = dish.portions;
-  el("demand").value = dish.demand;
   el("minimum").value = dish.minimum;
+  el("required").value = dish.required;
 
   el("formTitle").textContent = "Edit Dish";
 
@@ -434,15 +566,102 @@ function editDish(id) {
 
 function deleteDish(id) {
 
-  if (!confirm("Delete this dish?")) return;
+  if (!confirm(
+    "Delete this dish and its saved stock?"
+  )) return;
 
-  if (persist(dishes.filter(d => d.id !== id))) {
-
+  if (persist(
+    dishes.filter(d => d.id !== id),
+    "Dish deleted."
+  )) {
     if (editingId === id) resetForm();
-
-    el("status").textContent =
-      "Dish deleted successfully.";
   }
+}
+
+function updateDish(id, changes, message) {
+
+  const next = dishes.map(d =>
+    d.id === id
+      ? {...d, ...changes, updated: now()}
+      : d
+  );
+
+  persist(next, message);
+}
+
+function adjustStock(id, field, amount) {
+
+  const dish = dishes.find(d => d.id === id);
+
+  if (!dish) return;
+
+  if (dish[field] + amount < 0) return;
+
+  updateDish(id, {
+    [field]: quarter(dish[field] + amount)
+  }, "Stock updated.");
+}
+
+function dispatch(id) {
+
+  const dish = dishes.find(d => d.id === id);
+
+  if (!dish) return;
+
+  const answer = prompt(
+    "Boxes to dispatch from kitchen:",
+    "0.25"
+  );
+
+  if (answer === null) return;
+
+  const amount = Number(answer);
+
+  if (
+    !Number.isFinite(amount) ||
+    amount <= 0 ||
+    amount * 4 % 1 !== 0 ||
+    amount > dish.kitchen
+  ) {
+    alert("Enter an available quantity in quarter boxes.");
+    return;
+  }
+
+  updateDish(id, {
+    kitchen: quarter(dish.kitchen - amount),
+    transit: quarter(dish.transit + amount)
+  }, "Boxes dispatched to restaurant.");
+}
+
+function receive(id) {
+
+  const dish = dishes.find(d => d.id === id);
+
+  if (!dish) return;
+
+  const answer = prompt(
+    "Boxes received at restaurant:",
+    "0.25"
+  );
+
+  if (answer === null) return;
+
+  const amount = Number(answer);
+
+  if (
+    !Number.isFinite(amount) ||
+    amount <= 0 ||
+    amount * 4 % 1 !== 0 ||
+    amount > dish.transit
+  ) {
+    alert("Enter a valid quantity from boxes in transit.");
+    return;
+  }
+
+  updateDish(id, {
+    transit: quarter(dish.transit - amount),
+    restaurant: quarter(dish.restaurant + amount)
+  }, "Boxes received at restaurant.");
 }
 
 function addText(parent, tag, value) {
@@ -456,17 +675,103 @@ function addText(parent, tag, value) {
   return node;
 }
 
+function addButton(parent, text, action, secondary) {
+
+  const button = addText(parent, "button", text);
+
+  button.type = "button";
+  button.onclick = action;
+
+  if (secondary) button.className = "secondary";
+
+  return button;
+}
+
+function createStockBox(parent, dish, field, label) {
+
+  const box = document.createElement("div");
+
+  box.className = "stock-box";
+
+  addText(box, "small", label);
+
+  addText(box, "strong",
+    format(dish[field]) + " boxes");
+
+  const input = document.createElement("input");
+
+  input.type = "number";
+  input.min = "0";
+  input.step = "0.25";
+  input.required = true;
+  input.value = dish[field];
+
+  input.setAttribute("aria-label", label);
+
+  box.appendChild(input);
+
+  const save = addButton(
+    box,
+    "Set Quantity",
+    () => {
+      if (!input.checkValidity()) {
+        input.reportValidity();
+        return;
+      }
+
+      updateDish(dish.id, {
+        [field]: quarter(input.value)
+      }, "Quantity updated.");
+    }
+  );
+
+  save.className = "full";
+
+  if (field !== "transit") {
+
+    const controls = document.createElement("div");
+
+    controls.className = "adjust";
+
+    [-1, -0.5, -0.25, 0.25, 0.5, 1]
+      .forEach(amount => {
+
+        const button = addButton(
+          controls,
+          (amount > 0 ? "+" : "") + amount,
+          () => adjustStock(dish.id, field, amount),
+          true
+        );
+
+        button.disabled = dish[field] + amount < 0;
+      });
+
+    box.appendChild(controls);
+  }
+
+  parent.appendChild(box);
+}
+
 function renderDishes() {
 
   el("dishCount").textContent = dishes.length;
 
-  el("categoryCount").textContent =
-    new Set(dishes.map(d => d.category)).size;
+  el("totalProduction").textContent = format(
+    dishes.reduce((sum, d) => sum + production(d), 0)
+  );
+
+  el("totalRestaurant").textContent = format(
+    dishes.reduce((sum, d) => sum + d.restaurant, 0)
+  );
+
+  el("totalKitchen").textContent = format(
+    dishes.reduce((sum, d) => sum + d.kitchen, 0)
+  );
 
   const query = el("search").value.toLowerCase();
 
   const filtered = dishes.filter(d =>
-    [d.name, d.id, d.category].some(
+    [d.name, d.id, d.category, d.boxType].some(
       value => value.toLowerCase().includes(query)
     )
   );
@@ -492,48 +797,119 @@ function renderDishes() {
       d.id + " | " + d.category);
 
     addText(card, "p",
-      "Box type: " + d.boxType);
+      "Standard box: " + d.boxType);
 
     addText(card, "p",
-      "Full box: " + d.portions + " portions");
+      "Minimum stock: " + format(d.minimum) + " boxes");
 
-    addText(card, "p",
-      "Half box: " + d.portions / 2 + " portions");
+    const stock = document.createElement("div");
 
-    addText(card, "p",
-      "Quarter box: " + d.portions / 4 + " portions");
+    stock.className = "stock-grid";
 
-    addText(card, "p",
-      "Demand per 100 guests: " + d.demand);
+    createStockBox(
+      stock, d, "required", "Remaining Demand"
+    );
 
-    addText(card, "p",
-      "Minimum stock: " + d.minimum + " boxes");
+    createStockBox(
+      stock, d, "restaurant", "Restaurant Remaining"
+    );
+
+    createStockBox(
+      stock, d, "kitchen", "Kitchen Available"
+    );
+
+    createStockBox(
+      stock, d, "transit", "Boxes in Transit"
+    );
+
+    card.appendChild(stock);
+
+    const warning = addText(
+      card,
+      "p",
+      d.restaurant < d.minimum
+        ? "Restaurant stock below minimum!"
+        : "Restaurant minimum stock maintained."
+    );
+
+    warning.className = d.restaurant < d.minimum
+      ? "low-stock"
+      : "good-stock";
+
+    const result = document.createElement("div");
+
+    result.className = "production";
+
+    addText(result, "span", "New Production Required");
+
+    addText(result, "strong",
+      format(production(d)) + " boxes");
+
+    card.appendChild(result);
+
+    const transfer = document.createElement("div");
+
+    transfer.className = "actions";
+
+    const send = addButton(
+      transfer,
+      "Dispatch Boxes",
+      () => dispatch(d.id)
+    );
+
+    send.disabled = d.kitchen <= 0;
+
+    const receipt = addButton(
+      transfer,
+      "Receive Boxes",
+      () => receive(d.id)
+    );
+
+    receipt.disabled = d.transit <= 0;
+
+    card.appendChild(transfer);
 
     const actions = document.createElement("div");
 
     actions.className = "actions";
 
-    const edit = addText(
-      actions, "button", "Edit"
+    addButton(
+      actions, "Edit Dish",
+      () => editDish(d.id), true
     );
 
-    edit.onclick = () => editDish(d.id);
-
-    const remove = addText(
-      actions, "button", "Delete"
+    addButton(
+      actions, "Delete",
+      () => deleteDish(d.id), true
     );
-
-    remove.className = "secondary";
-
-    remove.onclick = () => deleteDish(d.id);
 
     card.appendChild(actions);
+
+    const timestamp = d.updated
+      ? new Date(d.updated).toLocaleString("en-GB", {
+          timeZone: "Europe/Berlin"
+        })
+      : "Not updated yet";
+
+    const note = addText(
+      card, "p", "Last updated: " + timestamp
+    );
+
+    note.className = "note";
 
     list.appendChild(card);
   });
 }
 
+loadDishes();
 renderDishes();
+
+window.addEventListener("storage", event => {
+  if (event.key === storageKey) {
+    loadDishes();
+    renderDishes();
+  }
+});
 
 </script>
 
